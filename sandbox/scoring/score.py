@@ -6,6 +6,7 @@ Reads only checked-in files and writes a ledger and a metrics file.
 """
 
 import argparse
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 import gzip
 from hashlib import sha256
@@ -29,7 +30,11 @@ WEEKS = {
         "outcomes": "sandbox/week11/inputs",
         "not_before_utc": "2026-11-18T12:00:00+00:00",
         "frozen": {"prior_plus_2026": 384, "no_prior_season_to_date_only": 100, "bye_no_forecast": 75},
+        # Protocol sections 1 and 4, in QB, RB, WR, TE order.
+        "frozen_by_position": {"prior_plus_2026": [48, 97, 153, 86], "no_prior_season_to_date_only": [8, 27, 42, 23],
+                               "bye_no_forecast": [10, 21, 27, 17]},
         "cohort_d": 176,
+        "cohort_d_by_position": [41, 44, 65, 26],
         # Protocol section 3.3.
         "games": ["2026_10_WAS_NYG", "2026_10_NE_DET", "2026_10_KC_ATL", "2026_10_HOU_CLE", "2026_10_MIN_GB",
                   "2026_10_MIA_IND", "2026_10_CAR_NO", "2026_10_BUF_NYJ", "2026_10_JAX_TEN", "2026_10_LA_ARI",
@@ -116,33 +121,67 @@ def arm_metrics(rows, column):
 def paired(rows, other):
     """Blend minus comparator, as differences in absolute error on identical rows."""
     difference = rows.err_forecast.abs() - rows[other].abs()
-    by_position = [float(difference[rows.position == p].mean()) / 100 for p in POSITIONS]
-    return {"n": len(rows), "pooled_mean_abs_error_difference": round(float(difference.mean()) / 100, 4),
-            "macro_mean_abs_error_difference": round(sum(by_position) / 4, 4),
+    # Protocol section 4: undefined, not computed from fewer positions, when a position has no resolved row.
+    complete = len(rows) > 0 and all((rows.position == p).any() for p in POSITIONS)
+    by_position = [float(difference[rows.position == p].mean()) / 100 for p in POSITIONS] if complete else []
+    return {"n": len(rows),
+            "pooled_mean_abs_error_difference": round(float(difference.mean()) / 100, 4) if len(rows) else None,
+            "macro_mean_abs_error_difference": round(sum(by_position) / 4, 4) if complete else None,
             "blend_closer": int((difference < 0).sum()), "tied": int((difference == 0).sum()),
             "comparator_closer": int((difference > 0).sum())}
 
 
-def score(week):
-    config = WEEKS[week]
-    forecast_path = REPO / config["forecast"]
+def utc(text):
+    """Parse a recorded UTC time. The provider records more fractional digits than Python accepts."""
+    text = text.replace("Z", "+00:00")
+    head, _, zone = text.rpartition("+")
+    if "." in head:
+        whole, fraction = head.split(".")
+        head = f"{whole}.{fraction[:6]}"
+    return datetime.fromisoformat(f"{head}+{zone}")
+
+
+def check_membership(ledger, config, season_column):
+    """Protocol sections 1 and 2: the frozen rows, one per player, in their frozen classes."""
+    if ledger.gsis_id.duplicated().any() or ledger.status.value_counts().to_dict() != config["frozen"]:
+        raise ValueError("Frozen membership differs from the protocol")
+    for status, expected in config.get("frozen_by_position", {}).items():
+        found = ledger[ledger.status == status].position.value_counts().reindex(POSITIONS, fill_value=0)
+        if list(found) != expected:
+            raise ValueError(f"Frozen membership by position differs from the protocol: {status}")
+    if not ledger.position.isin(POSITIONS).all():
+        raise ValueError("Unexpected position in the frozen forecast")
+    blended = ledger[ledger.status == "prior_plus_2026"]
+    fallback = ledger[ledger.status == "no_prior_season_to_date_only"]
+    null = ledger[ledger.status == "bye_no_forecast"]
+    if blended[["forecast", "prior_ppg_2025", season_column]].isna().any().any():
+        raise ValueError("A blended row lacks one of its three stored numbers")
+    if fallback.prior_ppg_2025.notna().any() or fallback.forecast.isna().any() or (
+            fallback.forecast.map(cents) != fallback[season_column].map(cents)).any():
+        raise ValueError("A fallback row has a prior or a forecast other than its season average")
+    if null.forecast.notna().any():
+        raise ValueError("A null-forecast row carries a forecast")
+
+
+def score(week, config=None, repo=REPO, out=None):
+    config = WEEKS[week] if config is None else config
+    forecast_path = repo / config["forecast"]
     # The frozen hash is over LF line endings; a CRLF checkout holds the same rows.
     if digest(forecast_path.read_bytes().replace(b"\r\n", b"\n")) != config["forecast_sha256"]:
         raise ValueError("Frozen forecast hash mismatch; stop")
     ledger = pd.read_csv(forecast_path, dtype={"forecast": str, "prior_ppg_2025": str})
     season_column = f"ppg_2026_thru_wk{week - 1}"
     ledger[season_column] = pd.read_csv(forecast_path, dtype=str)[season_column]
-    if ledger.gsis_id.duplicated().any() or ledger.status.value_counts().to_dict() != config["frozen"]:
-        raise ValueError("Frozen membership differs from the protocol")
+    check_membership(ledger, config, season_column)
 
     games = config.get("games")
     if games is None:
-        frozen_schedule = pd.read_csv(REPO / config["games_from"], low_memory=False)
+        frozen_schedule = pd.read_csv(repo / config["games_from"], low_memory=False)
         games = list(frozen_schedule[(frozen_schedule.season == 2026) & (frozen_schedule.game_type == "REG")
                                      & (frozen_schedule.week == week)].game_id)
-    sources, stats, finality = load_outcomes(REPO / config["outcomes"], week, games)
-    retrieved = {name: details["download_completed_utc"] for name, details in sources["files"].items()}
-    if min(retrieved.values()) < config["not_before_utc"].replace("+00:00", ""):
+    sources, stats, finality = load_outcomes(repo / config["outcomes"], week, games)
+    retrieved = [utc(details["download_completed_utc"]) for details in sources["files"].values()]
+    if min(retrieved) < utc(config["not_before_utc"]):
         raise ValueError("Outcome snapshot predates the protocol's earliest retrieval time")
 
     issued = ledger.forecast.notna()
@@ -164,6 +203,9 @@ def score(week):
     relevant = blended & (ledger[["prior_ppg_2025", season_column]].astype(float).max(axis=1) >= 8)
     if config["cohort_d"] is not None and int(relevant.sum()) != config["cohort_d"]:
         raise ValueError("Cohort D differs from the protocol")
+    if "cohort_d_by_position" in config and list(ledger[relevant].position.value_counts().reindex(
+            POSITIONS, fill_value=0)) != config["cohort_d_by_position"]:
+        raise ValueError("Cohort D by position differs from the protocol")
     arms = {"issued_blend": "err_forecast", "prior_only": "err_prior", "current_season_only": "err_season"}
 
     def cohort(mask, names):
@@ -183,12 +225,17 @@ def score(week):
             metrics["paired"][name] = {"blend_minus_prior_only": paired(members, "err_prior"),
                                        "blend_minus_current_season_only": paired(members, "err_season")}
     a = metrics["cohorts"]["A_three_arm"]["arms"]
-    worse = [p for p in POSITIONS
-             if a["issued_blend"]["by_position"][p]["mae"] > a["prior_only"]["by_position"][p]["mae"]]
-    metrics["descriptive_arithmetic_conditions_cohort_A"] = {
-        "macro_mae_lower_than_prior_only": bool(a["issued_blend"]["macro_mae"] < a["prior_only"]["macro_mae"]),
-        "macro_rmse_not_higher_than_prior_only": bool(a["issued_blend"]["macro_rmse"] <= a["prior_only"]["macro_rmse"]),
-        "positions_worse_than_prior_only": worse, "note": "One week. No gate is passed or failed."}
+    conditions = {"macro_mae_lower_than_prior_only": None, "macro_rmse_not_higher_than_prior_only": None,
+                  "positions_worse_than_prior_only": None, "note": "One week. No gate is passed or failed."}
+    if a["issued_blend"]["macro_mae"] is not None:
+        conditions["macro_mae_lower_than_prior_only"] = bool(
+            a["issued_blend"]["macro_mae"] < a["prior_only"]["macro_mae"])
+        conditions["macro_rmse_not_higher_than_prior_only"] = bool(
+            a["issued_blend"]["macro_rmse"] <= a["prior_only"]["macro_rmse"])
+        conditions["positions_worse_than_prior_only"] = [
+            p for p in POSITIONS
+            if a["issued_blend"]["by_position"][p]["mae"] > a["prior_only"]["by_position"][p]["mae"]]
+    metrics["descriptive_arithmetic_conditions_cohort_A"] = conditions
     null_rows = ledger[~issued]
     metrics["coverage"] = {
         "frozen_rows": len(ledger), "issued": int(issued.sum()), "null_forecast": len(null_rows),
@@ -197,7 +244,7 @@ def score(week):
         "issued_unresolved_by_position": ledger[issued & (ledger.resolution != "resolved")]
         .position.value_counts().reindex(POSITIONS, fill_value=0).to_dict()}
 
-    out = HERE / f"week{week}"
+    out = HERE / f"week{week}" if out is None else out
     out.mkdir(exist_ok=True)
     for column in ("err_forecast", "err_prior", "err_season"):  # outcome minus stored number, in points
         ledger[column] = (ledger[column].astype("Float64") / 100).round(2)
