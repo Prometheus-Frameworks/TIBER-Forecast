@@ -1,0 +1,17 @@
+{
+  "provider": "nflverse",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "files": {
+    "stats_player_week_2026.csv": {
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "download_completed_utc": "2026-11-25T13:17:53.9602973Z",
+      "sha256": "1f3127432e987b860326e7ac0d734e2963bc91ff4fdcaae669e212649b673f9b"
+    },
+    "games.csv": {
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+      "download_completed_utc": "2026-11-25T13:18:04.6025159Z",
+      "sha256": "36c94ff5ee6df0f0f639696ce070dc0885c22cd5bdb198c096cde66730e8df7d"
+    }
+  }
+}
