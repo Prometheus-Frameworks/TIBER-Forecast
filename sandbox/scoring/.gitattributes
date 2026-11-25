@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.md text eol=lf
+*/ledger.csv text eol=lf
+*/metrics.json text eol=lf
