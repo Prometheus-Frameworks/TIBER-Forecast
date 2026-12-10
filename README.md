@@ -11,6 +11,14 @@ This repository is now a **scoring-first kernel** for in-season fantasy football
 - range outputs (`floor`, `median`, `ceiling`)
 - stability indicators (`confidence_band`, `volatility_tag`, `fragility_tag`)
 
+## Building with Forecast
+
+You can use the TIBER-authored Forecast code in your own app, modify it, self-host it, or sell a product built with it under the [MIT License](LICENSE). You can do all of this without contacting TIBER, getting approval, or paying a license fee. Keep the copyright and permission notices with copies or substantial portions of the software.
+
+If you build something with Forecast, I’d love to see it. You’re welcome to [share what you built in a GitHub issue](https://github.com/Prometheus-Frameworks/TIBER-Forecast/issues/new). Sharing is entirely optional.
+
+The MIT license covers the code and its associated software documentation. Data, evidence snapshots, published reports, and precomputed projections in this repository are outside that grant. Third-party materials retain their own terms, including the [nflverse snapshots](docs/reports/evidence/any-week-shadow-2026-11-10/inputs/ATTRIBUTION.md). Access to TIBER’s hosted API is separate.
+
 ## Architecture (scoring-first)
 - `src/contracts/` canonical request/output contracts
 - `src/core/` scoring constants and shared math helpers
