@@ -1,0 +1,96 @@
+{
+  "season": 2026,
+  "week": 14,
+  "scope": "local experimental forecast",
+  "partial_week": true,
+  "partial_week_reason": "Minnesota at New England had already played on Thursday, December 10.",
+  "excluded_game_ids": [
+    "2026_14_MIN_NE"
+  ],
+  "week13_issuance": "Never issued; no backfill.",
+  "model": "as-run-r1/shadow.py predict()",
+  "k": 2.5500000000000003,
+  "profile": "tiber-generic-full-ppr-v1",
+  "generated_at_utc": "2026-12-11T14:43:46.131981+00:00",
+  "sources": {
+    "provider": "nflverse",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "files": {
+      "stats_player_week_2026.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+        "download_completed_utc": "2026-12-11T14:39:40.081877Z",
+        "upstream_sha256": "b91264045fcea951040c1daf66a4a038961f319315d39cbcf1a4665fa9f94b20",
+        "transformation": "Kept the original header and the original CSV record bytes for 2026 regular-season weeks 1 through 13, in source order. Removed all Week 14 player rows before archiving.",
+        "upstream_rows": 13455,
+        "retained_rows": 13386,
+        "removed_rows": 69,
+        "removed_game_ids": [
+          "2026_14_MIN_NE"
+        ],
+        "removed_rows_by_team": {
+          "MIN": 35,
+          "NE": 34
+        },
+        "sha256": "4f5473b76c90e6d949d5b58c5344183fb3d1641b77ee0d7099f8b5cbdcdbf5cf"
+      },
+      "games.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+        "download_completed_utc": "2026-12-11T14:39:39.217917Z",
+        "upstream_sha256": "93703bc52547bc11fdab49f919a62e448e48331949a9bad35f149d94548e44ae",
+        "transformation": "Unmodified nflverse schedules CSV; the runner selects completed history through Week 13 and the 14 unplayed Week 14 target games.",
+        "sha256": "93703bc52547bc11fdab49f919a62e448e48331949a9bad35f149d94548e44ae"
+      }
+    }
+  },
+  "input_cutoff_utc": "2026-12-11T14:39:40.081877+00:00",
+  "historical_inputs": "docs/reports/evidence/any-week-shadow-2026-11-10/inputs/RAW.sha256",
+  "source_checkout": "5f288d4131d3d172f51d22d9e9d0ef2bc27dc1d7",
+  "runner_sha256": "37ced543c682f67e8013faf713c4379379a9a8a757b4995cfe84cda48cb33b93",
+  "week10_control_sha256": "b815e1be4e296c4ed1e1317687ff21e1c615297a54caae4749fc7bee7ab6b874",
+  "week11_control_sha256": "fb863260afb5e5fde0baa7800517f7c185b5e4e831f68dac0b8b2c7af957cf04",
+  "week12_control_sha256": "d06a73494572e5a3d80b1c41a2ba2a04e511233bb232fd70a16479c5cd8d42ca",
+  "first_game": "2026_14_ATL_CLE",
+  "first_kickoff_utc": "2026-12-13T18:00:00+00:00",
+  "run_finished_before_kickoff": true,
+  "last_feature_week": 13,
+  "player_weeks": 4327,
+  "completed_games": 193,
+  "week13_games": 14,
+  "target_games": 14,
+  "target_game_ids": [
+    "2026_14_ATL_CLE",
+    "2026_14_CHI_MIA",
+    "2026_14_DEN_NYJ",
+    "2026_14_HOU_WAS",
+    "2026_14_IND_PHI",
+    "2026_14_KC_CIN",
+    "2026_14_NO_CAR",
+    "2026_14_TB_BAL",
+    "2026_14_TEN_DET",
+    "2026_14_LAC_LV",
+    "2026_14_LA_SF",
+    "2026_14_NYG_SEA",
+    "2026_14_BUF_GB",
+    "2026_14_PIT_JAX"
+  ],
+  "bye_teams": [
+    "ARI",
+    "DAL"
+  ],
+  "status_counts": {
+    "prior_plus_2026": 402,
+    "no_prior_season_to_date_only": 119,
+    "bye_no_forecast": 42,
+    "already_played_no_forecast": 38
+  },
+  "player_rows": 601,
+  "population": "2026 QB/RB/WR/TE with a recorded game through Week 13, latest observed team",
+  "limitations": "No availability, lineup or opponent-strength adjustment",
+  "native_cards_http_200": 521,
+  "native_card_note": "The CSV deducts two points per interception. The player-card API deducts one.",
+  "output_sha256": {
+    "shadow_week14_forecast.csv": "58028da4bfeb3520ff0b8ba43c722bd94a57baaf8a9e74ff007d4e34972c49be",
+    "weekly_player_cards.jsonl": "ea973313ad014d6859594f2dd7694a3ec8483c363ac12b92eb29daa817a7309f"
+  }
+}
