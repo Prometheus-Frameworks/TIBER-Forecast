@@ -2,6 +2,7 @@
   "name": "point-prediction-model",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Tiber in-season fantasy scoring engine (xFPG, replacement baselines, VORP, weekly/ROS utilities).",
   "exports": {
     ".": "./src/public/index.ts"
