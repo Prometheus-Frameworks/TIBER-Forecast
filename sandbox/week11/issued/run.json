@@ -1,0 +1,77 @@
+{
+  "season": 2026,
+  "week": 11,
+  "last_feature_week": 10,
+  "scope": "local sandbox, pregame snapshot, experimental point forecasts",
+  "forecast_repo_head": "33c37b10c88ed9f5e536b384e3e11a868f8d0412",
+  "inputs": {
+    "provider": "nflverse",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "files": {
+      "stats_player_week_2026.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+        "download_completed_utc": "2026-11-19T05:27:52.680172Z",
+        "sha256": "c5ce7c2aa4b54caa32707bf494fe7f997b5780ddd259e09a3e8e576f65038325"
+      },
+      "games.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+        "download_completed_utc": "2026-11-19T05:28:00.165879Z",
+        "sha256": "26797ae35e85e0bcee9f6a54f87a801c9c96ca0f01aff4c3ebe3e1e2732b3bdd"
+      }
+    }
+  },
+  "history_inputs": "docs/reports/evidence/any-week-shadow-2026-11-10/inputs/RAW.sha256",
+  "input_cutoff_utc": "2026-11-19T05:28:00.165879+00:00",
+  "generated_at_utc": "2026-11-19T05:33:00.810410+00:00",
+  "first_week11_game": "2026_11_IND_HOU",
+  "first_kickoff_utc": "2026-11-20T01:15:00+00:00",
+  "run_finished_before_kickoff": true,
+  "regular_season_player_weeks": 3358,
+  "completed_games_through_week10": 150,
+  "completed_week10_games": 14,
+  "target_games": 13,
+  "bye_teams": [
+    "ATL",
+    "CLE",
+    "GB",
+    "LA",
+    "NE",
+    "SEA"
+  ],
+  "population": "QB/RB/WR/TE with a 2026 regular-season stat row by Week 10; latest observed team",
+  "shadow_model": "as-run-r1/shadow.py predict() with its original 2022-23 fitted parameters",
+  "shadow_k": 2.5500000000000003,
+  "shadow_status_counts": {
+    "prior_plus_2026": 368,
+    "bye_no_forecast": 104,
+    "no_prior_season_to_date_only": 102
+  },
+  "shadow_scoring": "tiber-generic-full-ppr-v1, 4-point passing TD, -2 per interception",
+  "week10_control": {
+    "rows": 559,
+    "normalized_lf_sha256": "b815e1be4e296c4ed1e1317687ff21e1c615297a54caae4749fc7bee7ab6b874",
+    "original_and_week_aware_assembly_both_matched": true
+  },
+  "native_route": "POST /api/tiber/weekly/player-card, in-process local Hono app",
+  "native_cards_http_200": 470,
+  "native_scoring_note": "The existing xFPG kernel uses -1 per interception despite the v1 card profile label.",
+  "limitations": [
+    "No injury, lineup, trade or role-change adjustment",
+    "Opponent identifies a scheduled game only",
+    "Recorded games include zero-stat appearances; this is not a current active roster"
+  ],
+  "versions": {
+    "python": "3.14.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "output_sha256": {
+    "shadow_week11_forecast.csv": "fb863260afb5e5fde0baa7800517f7c185b5e4e831f68dac0b8b2c7af957cf04",
+    "weekly_player_cards.jsonl": "8abe54b6dec6d39275ab1dc584fe90c910d3bb7ea2bc62713c05d70efefa3214"
+  },
+  "runner_sha256": {
+    "run.py": "890db0887bde7a8b66c3200c2e5fb2ca0f58dff12d8a375b75dc24959f76968d",
+    "weekly-cards.ts": "683883831c9f11b7f7517704341c9f048fa8e9eaa7eec2a952fcb9de904060e7"
+  }
+}

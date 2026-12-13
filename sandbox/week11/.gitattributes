@@ -1,0 +1,8 @@
+# Preserve the as-issued hashes across Windows and Unix checkouts.
+*.py text eol=lf
+*.ts text eol=lf
+inputs/sources.json text eol=lf
+inputs/*.gz binary
+issued/*.csv text eol=lf
+issued/*.jsonl text eol=lf linguist-generated=true
+issued/run.json -text whitespace=cr-at-eol
