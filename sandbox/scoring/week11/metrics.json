@@ -1,0 +1,463 @@
+{
+  "week": 11,
+  "forecast_file": "sandbox/week11/issued/shadow_week11_forecast.csv",
+  "forecast_sha256": "fb863260afb5e5fde0baa7800517f7c185b5e4e831f68dac0b8b2c7af957cf04",
+  "outcome_snapshot": {
+    "directory": "sandbox/week12/inputs",
+    "files": {
+      "stats_player_week_2026.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+        "download_completed_utc": "2026-11-25T13:17:53.9602973Z",
+        "sha256": "1f3127432e987b860326e7ac0d734e2963bc91ff4fdcaae669e212649b673f9b"
+      },
+      "games.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+        "download_completed_utc": "2026-11-25T13:18:04.6025159Z",
+        "sha256": "36c94ff5ee6df0f0f639696ce070dc0885c22cd5bdb198c096cde66730e8df7d"
+      }
+    }
+  },
+  "finality": {
+    "2026_11_IND_HOU": {
+      "final_score": true,
+      "outcome_rows": 67,
+      "passes": true
+    },
+    "2026_11_MIA_BUF": {
+      "final_score": true,
+      "outcome_rows": 74,
+      "passes": true
+    },
+    "2026_11_BAL_CAR": {
+      "final_score": true,
+      "outcome_rows": 67,
+      "passes": true
+    },
+    "2026_11_NO_CHI": {
+      "final_score": true,
+      "outcome_rows": 64,
+      "passes": true
+    },
+    "2026_11_TEN_DAL": {
+      "final_score": true,
+      "outcome_rows": 70,
+      "passes": true
+    },
+    "2026_11_TB_DET": {
+      "final_score": true,
+      "outcome_rows": 65,
+      "passes": true
+    },
+    "2026_11_ARI_KC": {
+      "final_score": true,
+      "outcome_rows": 72,
+      "passes": true
+    },
+    "2026_11_JAX_NYG": {
+      "final_score": true,
+      "outcome_rows": 72,
+      "passes": true
+    },
+    "2026_11_NYJ_LAC": {
+      "final_score": true,
+      "outcome_rows": 66,
+      "passes": true
+    },
+    "2026_11_LV_DEN": {
+      "final_score": true,
+      "outcome_rows": 67,
+      "passes": true
+    },
+    "2026_11_PIT_PHI": {
+      "final_score": true,
+      "outcome_rows": 67,
+      "passes": true
+    },
+    "2026_11_MIN_SF": {
+      "final_score": true,
+      "outcome_rows": 72,
+      "passes": true
+    },
+    "2026_11_CIN_WAS": {
+      "final_score": true,
+      "outcome_rows": 70,
+      "passes": true
+    }
+  },
+  "cohorts": {
+    "A_three_arm": {
+      "frozen_rows": 368,
+      "resolved": 240,
+      "resolution_counts": {
+        "resolved": 240,
+        "unresolved_no_target_week_row": 128
+      },
+      "resolved_by_position": {
+        "QB": 29,
+        "RB": 62,
+        "WR": 94,
+        "TE": 55
+      },
+      "arms": {
+        "issued_blend": {
+          "pooled": {
+            "n": 240,
+            "mae": 4.0642,
+            "rmse": 5.4065
+          },
+          "by_position": {
+            "QB": {
+              "n": 29,
+              "mae": 5.1297,
+              "rmse": 6.5998
+            },
+            "RB": {
+              "n": 62,
+              "mae": 3.7765,
+              "rmse": 5.1399
+            },
+            "WR": {
+              "n": 94,
+              "mae": 4.3039,
+              "rmse": 5.6137
+            },
+            "TE": {
+              "n": 55,
+              "mae": 3.4171,
+              "rmse": 4.5765
+            }
+          },
+          "macro_mae": 4.1568,
+          "macro_rmse": 5.4825
+        },
+        "prior_only": {
+          "pooled": {
+            "n": 240,
+            "mae": 4.3935,
+            "rmse": 5.9012
+          },
+          "by_position": {
+            "QB": {
+              "n": 29,
+              "mae": 5.8831,
+              "rmse": 7.6548
+            },
+            "RB": {
+              "n": 62,
+              "mae": 4.4668,
+              "rmse": 5.8839
+            },
+            "WR": {
+              "n": 94,
+              "mae": 4.4732,
+              "rmse": 5.9655
+            },
+            "TE": {
+              "n": 55,
+              "mae": 3.3895,
+              "rmse": 4.6062
+            }
+          },
+          "macro_mae": 4.5532,
+          "macro_rmse": 6.0276
+        },
+        "current_season_only": {
+          "pooled": {
+            "n": 240,
+            "mae": 4.1236,
+            "rmse": 5.536
+          },
+          "by_position": {
+            "QB": {
+              "n": 29,
+              "mae": 4.871,
+              "rmse": 6.5285
+            },
+            "RB": {
+              "n": 62,
+              "mae": 3.7806,
+              "rmse": 5.2171
+            },
+            "WR": {
+              "n": 94,
+              "mae": 4.4672,
+              "rmse": 5.8258
+            },
+            "TE": {
+              "n": 55,
+              "mae": 3.5289,
+              "rmse": 4.7508
+            }
+          },
+          "macro_mae": 4.1619,
+          "macro_rmse": 5.5806
+        }
+      }
+    },
+    "B_fallback": {
+      "frozen_rows": 102,
+      "resolved": 47,
+      "resolution_counts": {
+        "unresolved_no_target_week_row": 55,
+        "resolved": 47
+      },
+      "resolved_by_position": {
+        "QB": 2,
+        "RB": 13,
+        "WR": 22,
+        "TE": 10
+      },
+      "arms": {
+        "issued_blend": {
+          "pooled": {
+            "n": 47,
+            "mae": 4.6289,
+            "rmse": 6.8999
+          },
+          "by_position": {
+            "QB": {
+              "n": 2,
+              "mae": 13.295,
+              "rmse": 13.381
+            },
+            "RB": {
+              "n": 13,
+              "mae": 3.8946,
+              "rmse": 7.4565
+            },
+            "WR": {
+              "n": 22,
+              "mae": 5.2441,
+              "rmse": 6.7797
+            },
+            "TE": {
+              "n": 10,
+              "mae": 2.497,
+              "rmse": 3.8145
+            }
+          },
+          "macro_mae": 6.2327,
+          "macro_rmse": 7.8579
+        }
+      }
+    },
+    "C_all_issued": {
+      "frozen_rows": 470,
+      "resolved": 287,
+      "resolution_counts": {
+        "resolved": 287,
+        "unresolved_no_target_week_row": 183
+      },
+      "resolved_by_position": {
+        "QB": 31,
+        "RB": 75,
+        "WR": 116,
+        "TE": 65
+      },
+      "arms": {
+        "issued_blend": {
+          "pooled": {
+            "n": 287,
+            "mae": 4.1567,
+            "rmse": 5.6781
+          },
+          "by_position": {
+            "QB": {
+              "n": 31,
+              "mae": 5.6565,
+              "rmse": 7.2318
+            },
+            "RB": {
+              "n": 75,
+              "mae": 3.7969,
+              "rmse": 5.6104
+            },
+            "WR": {
+              "n": 116,
+              "mae": 4.4822,
+              "rmse": 5.8527
+            },
+            "TE": {
+              "n": 65,
+              "mae": 3.2755,
+              "rmse": 4.4677
+            }
+          },
+          "macro_mae": 4.3028,
+          "macro_rmse": 5.7906
+        }
+      }
+    },
+    "D_relevant": {
+      "frozen_rows": 166,
+      "resolved": 127,
+      "resolution_counts": {
+        "resolved": 127,
+        "unresolved_no_target_week_row": 39
+      },
+      "resolved_by_position": {
+        "QB": 27,
+        "RB": 33,
+        "WR": 49,
+        "TE": 18
+      },
+      "arms": {
+        "issued_blend": {
+          "pooled": {
+            "n": 127,
+            "mae": 5.1346,
+            "rmse": 6.2248
+          },
+          "by_position": {
+            "QB": {
+              "n": 27,
+              "mae": 5.4778,
+              "rmse": 6.8382
+            },
+            "RB": {
+              "n": 33,
+              "mae": 5.0921,
+              "rmse": 6.2091
+            },
+            "WR": {
+              "n": 49,
+              "mae": 5.0006,
+              "rmse": 5.9018
+            },
+            "TE": {
+              "n": 18,
+              "mae": 5.0628,
+              "rmse": 6.1443
+            }
+          },
+          "macro_mae": 5.1583,
+          "macro_rmse": 6.2734
+        },
+        "prior_only": {
+          "pooled": {
+            "n": 127,
+            "mae": 5.6925,
+            "rmse": 6.9781
+          },
+          "by_position": {
+            "QB": {
+              "n": 27,
+              "mae": 6.2844,
+              "rmse": 7.9315
+            },
+            "RB": {
+              "n": 33,
+              "mae": 5.997,
+              "rmse": 7.1572
+            },
+            "WR": {
+              "n": 49,
+              "mae": 5.2508,
+              "rmse": 6.4792
+            },
+            "TE": {
+              "n": 18,
+              "mae": 5.4489,
+              "rmse": 6.4038
+            }
+          },
+          "macro_mae": 5.7453,
+          "macro_rmse": 6.9929
+        },
+        "current_season_only": {
+          "pooled": {
+            "n": 127,
+            "mae": 5.1724,
+            "rmse": 6.3327
+          },
+          "by_position": {
+            "QB": {
+              "n": 27,
+              "mae": 5.2089,
+              "rmse": 6.7652
+            },
+            "RB": {
+              "n": 33,
+              "mae": 5.2227,
+              "rmse": 6.3726
+            },
+            "WR": {
+              "n": 49,
+              "mae": 5.2067,
+              "rmse": 6.0791
+            },
+            "TE": {
+              "n": 18,
+              "mae": 4.9322,
+              "rmse": 6.2647
+            }
+          },
+          "macro_mae": 5.1426,
+          "macro_rmse": 6.3704
+        }
+      }
+    }
+  },
+  "paired": {
+    "A_three_arm": {
+      "blend_minus_prior_only": {
+        "n": 240,
+        "pooled_mean_abs_error_difference": -0.3293,
+        "macro_mean_abs_error_difference": -0.3963,
+        "blend_closer": 137,
+        "tied": 2,
+        "comparator_closer": 101
+      },
+      "blend_minus_current_season_only": {
+        "n": 240,
+        "pooled_mean_abs_error_difference": -0.0594,
+        "macro_mean_abs_error_difference": -0.0052,
+        "blend_closer": 120,
+        "tied": 4,
+        "comparator_closer": 116
+      }
+    },
+    "D_relevant": {
+      "blend_minus_prior_only": {
+        "n": 127,
+        "pooled_mean_abs_error_difference": -0.5579,
+        "macro_mean_abs_error_difference": -0.587,
+        "blend_closer": 76,
+        "tied": 0,
+        "comparator_closer": 51
+      },
+      "blend_minus_current_season_only": {
+        "n": 127,
+        "pooled_mean_abs_error_difference": -0.0378,
+        "macro_mean_abs_error_difference": 0.0157,
+        "blend_closer": 62,
+        "tied": 0,
+        "comparator_closer": 65
+      }
+    }
+  },
+  "descriptive_arithmetic_conditions_cohort_A": {
+    "macro_mae_lower_than_prior_only": true,
+    "macro_rmse_not_higher_than_prior_only": true,
+    "positions_worse_than_prior_only": [
+      "TE"
+    ],
+    "note": "One week. No gate is passed or failed."
+  },
+  "coverage": {
+    "frozen_rows": 574,
+    "issued": 470,
+    "null_forecast": 104,
+    "null_forecast_with_outcome_row": 0,
+    "issued_resolution_counts": {
+      "resolved": 287,
+      "unresolved_no_target_week_row": 183
+    },
+    "issued_unresolved_by_position": {
+      "QB": 25,
+      "RB": 46,
+      "WR": 72,
+      "TE": 40
+    }
+  }
+}
