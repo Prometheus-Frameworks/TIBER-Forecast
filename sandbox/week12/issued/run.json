@@ -1,0 +1,54 @@
+{
+  "season": 2026,
+  "week": 12,
+  "scope": "local experimental forecast",
+  "model": "as-run-r1/shadow.py predict()",
+  "k": 2.5500000000000003,
+  "profile": "tiber-generic-full-ppr-v1",
+  "generated_at_utc": "2026-11-25T13:20:14.950466+00:00",
+  "sources": {
+    "provider": "nflverse",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "files": {
+      "stats_player_week_2026.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+        "download_completed_utc": "2026-11-25T13:17:53.9602973Z",
+        "sha256": "1f3127432e987b860326e7ac0d734e2963bc91ff4fdcaae669e212649b673f9b"
+      },
+      "games.csv": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+        "download_completed_utc": "2026-11-25T13:18:04.6025159Z",
+        "sha256": "36c94ff5ee6df0f0f639696ce070dc0885c22cd5bdb198c096cde66730e8df7d"
+      }
+    }
+  },
+  "input_cutoff_utc": "2026-11-25T13:18:04.602515+00:00",
+  "historical_inputs": "docs/reports/evidence/any-week-shadow-2026-11-10/inputs/RAW.sha256",
+  "source_checkout": "ec3a5f48fe637348cad8e9f063a6d581bfb2b0e7",
+  "runner_sha256": "2e471be35db1d69e3bbed3b26b2c0f941cce2ce900a2fb1482a4a96296bdc61c",
+  "week10_control_sha256": "b815e1be4e296c4ed1e1317687ff21e1c615297a54caae4749fc7bee7ab6b874",
+  "week11_control_sha256": "fb863260afb5e5fde0baa7800517f7c185b5e4e831f68dac0b8b2c7af957cf04",
+  "first_game": "2026_12_GB_LA",
+  "first_kickoff_utc": "2026-11-26T01:00:00+00:00",
+  "run_finished_before_kickoff": true,
+  "last_feature_week": 11,
+  "player_weeks": 3652,
+  "completed_games": 163,
+  "week11_games": 13,
+  "target_games": 16,
+  "bye_teams": [],
+  "status_counts": {
+    "prior_plus_2026": 454,
+    "no_prior_season_to_date_only": 127
+  },
+  "player_rows": 581,
+  "population": "2026 QB/RB/WR/TE with a recorded game through Week 11, latest observed team",
+  "limitations": "No availability, lineup or opponent-strength adjustment",
+  "native_cards_http_200": 581,
+  "native_card_note": "Separate xFPG kernel deducts one point per interception despite full-PPR profile label. The CSV deducts two.",
+  "output_sha256": {
+    "shadow_week12_forecast.csv": "d06a73494572e5a3d80b1c41a2ba2a04e511233bb232fd70a16479c5cd8d42ca",
+    "weekly_player_cards.jsonl": "e8bba9cb12e80508d324f59b960a74fa2b2d325d985733c2ef434a161068cf53"
+  }
+}
